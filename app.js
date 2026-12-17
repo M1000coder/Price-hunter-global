@@ -34,7 +34,7 @@ function renderSearch(){
   currentLinks=PH.searchLinks(data);
   $('variants').innerHTML=currentVariants.map(v=>`<button type="button" data-query="${esc(v.query)}" title="Use this query">${esc(v.label)}: ${esc(v.query)}</button>`).join('');
   document.querySelectorAll('[data-query]').forEach(btn=>btn.addEventListener('click',()=>{$('product').value=btn.dataset.query;$('brand').value='';$('sku').value='';renderSearch();}));
-  $('store-links').innerHTML=currentLinks.map(s=>`<article class="card"><div class="meta"><span>${esc(s.country)}</span><span>${esc(s.type)}</span><span>Trust base ${s.trust}/5</span><span>${s.type==='china-agent'?'Agent service':s.direct?'Direct checkout':'Agent likely'}</span></div><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener">Search “${esc(s.query)}” ↗</a></article>`).join('');
+  $('store-links').innerHTML=currentLinks.map(s=>`<article class="card"><div class="meta"><span>${esc(s.country)}</span><span>${esc(s.type)}</span><span>Trust base ${s.trust}/5</span><span>${['china-agent','agent'].includes(s.type)?'Agent service':s.direct?'Direct checkout':'Agent likely'}</span></div><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener">Search “${esc(s.query)}” ↗</a></article>`).join('');
   renderDirectory();
   updateGoogleLinks();
 }
@@ -42,7 +42,7 @@ function renderDirectory(){
   const q=($('store-filter').value||'').toLowerCase(); const type=$('store-type').value;
   const data=inputData(); const links=PH.searchLinks({...data,product:data.product||'product'});
   $('directory').innerHTML=links.filter(s=>(!type||s.type===type)&&(!q||`${s.name} ${s.country} ${s.type} ${s.categories.join(' ')} ${s.note} ${s.route||''} ${s.payment||''} ${s.returns||''} ${s.risk||''}`.toLowerCase().includes(q)))
-    .map(s=>`<article class="card"><div class="meta"><span>${esc(s.country)}</span><span>${esc(s.categories.join(', '))}</span><span>${s.type==='china-agent'?'Agent service':s.direct?'Direct':'Agent likely'}</span><span>Trust base ${s.trust}/5</span></div><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p>${s.route?`<p><strong>Route:</strong> ${esc(s.route)}</p>`:''}${s.payment?`<p><strong>Payment:</strong> ${esc(s.payment)}</p>`:''}${s.returns?`<p><strong>Returns:</strong> ${esc(s.returns)}</p>`:'<p><strong>Shipping/returns:</strong> verify warehouse, delivery estimate, return address and tax wording at checkout.</p>'}${s.risk?`<p><strong>Risk:</strong> ${esc(s.risk)}</p>`:''}<a href="${esc(s.url)}" target="_blank" rel="noopener">Open search ↗</a></article>`).join('');
+    .map(s=>`<article class="card"><div class="meta"><span>${esc(s.country)}</span><span>${esc(s.categories.join(', '))}</span><span>${['china-agent','agent'].includes(s.type)?'Agent service':s.direct?'Direct':'Agent likely'}</span><span>Trust base ${s.trust}/5</span></div><h3>${esc(s.name)}</h3><p>${esc(s.note)}</p>${s.route?`<p><strong>Route:</strong> ${esc(s.route)}</p>`:''}${s.payment?`<p><strong>Payment:</strong> ${esc(s.payment)}</p>`:''}${s.returns?`<p><strong>Returns:</strong> ${esc(s.returns)}</p>`:'<p><strong>Shipping/returns:</strong> verify warehouse, delivery estimate, return address and tax wording at checkout.</p>'}${s.risk?`<p><strong>Risk:</strong> ${esc(s.risk)}</p>`:''}<a href="${esc(s.url)}" target="_blank" rel="noopener">Open search ↗</a></article>`).join('');
 }
 function renderTips(){
   const q=($('tip-filter').value||'').toLowerCase();

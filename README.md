@@ -4,13 +4,13 @@
 
 **Problem:** a TikTok/Instagram product can be the same factory item sold on AliExpress, Temu, Taobao or 1688 with a huge markup — but the cheapest sticker price often loses after shipping, VAT, duty, handling, FX fees and returns.
 
-**Result:** type the product once, launch optimized searches across Google, 35 marketplaces/stores/agents worldwide, paste the offers you find, and rank them by **true landed cost + trust score**.
+**Result:** type the product once, launch optimized searches across Google, 154 sources worldwide — including obscure local marketplaces, used/refurbished, outlets, auctions, category specialists, comparators, deal communities and agents, paste the offers you find, and rank them by **true landed cost + trust score**.
 
 **Try it:** open `index.html`, or deploy this repo with GitHub Pages (Settings → Pages → `main` / root). The top **Connect Google in 1 click** wizard tests Google Shopping/Web/Lens, generates a drag-and-drop bookmarklet and Chrome `cheap` keyword, guides the optional extension, installs the PWA and imports shared product text. No Google account, password or OAuth; no scraping or automatic buying.
 
 ## What it does
 
-- **Search launcher (35 sources):** Google Shopping, Google Web, idealo, PriceRunner, Amazon/eBay local domains, AliExpress, Temu, DHgate, Banggood, Geekbuying, Tomtop, Cafago, LightInTheBox, MiniInTheBox, DressLily, SHEIN, Joom, ROMWE, PatPat, Wish (low-trust warning), Taobao, 1688, JD, Tmall mainland, Weidian, Pinduoduo, Xianyu/Goofish, Yiwugo, TVC-Mall, Alibaba, Made-in-China, Global Sources, plus Superbuy and Sugargoo as China shopping agents.
+- **Search launcher (154 sources):** Google/idealo/PriceRunner plus obscure routes most people never check — Joybuy, TradingShenzhen, LCSC, PandaHall, YesStyle, Olive Young, Gmarket, Buyee/ZenMarket/Neokyo, Suruga-ya, Mandarake, AmiAmi, IndiaMART/EC21, Cdiscount, Kaufland, Allegro, Galaxus, Leboncoin, Vinted, Back Market/refurbed/Recommerce/CertiDeal, Fnac/Darty 2nde Vie, Veepee/Showroomprivé, Conrad/Reichelt/Pollin/Varusteleka, Catawiki/Agorastore/Enchères du Domaine, Geizhals/Kelkoo/Ceneo/Heureka/Skroutz/Tweakers, Dealabs/mydealz, camelcamelcamel/Keepa, Japan/Korea/US/EU agents and forwarders, plus category specialists for components, e-bikes, RC, home, beauty, sport, auto/moto, books and games. The original China set remains: AliExpress, Temu, DHgate, Banggood, Geekbuying, Tomtop, Cafago, LightInTheBox, MiniInTheBox, DressLily, SHEIN, Joom, ROMWE, PatPat, Wish (low-trust warning), Taobao, 1688, JD, Tmall mainland, Weidian, Pinduoduo, Xianyu/Goofish, Yiwugo/Chinagoods, TVC-Mall, Alibaba, Made-in-China, Global Sources, Superbuy and Sugargoo.
 - **Smart query variants:** exact product, manufacturer/SKU, English specs, French specs, Chinese factory terms, no-brand generic, used/open-box and wholesale.
 - **Image-search workflow:** screenshot → crop → Google Lens / marketplace image search → exact model → compare.
 - **Landed-cost comparator:** price, quantity, shipping, coupons, cashback, currency conversion, VAT/sales tax, duty, EU handling, carrier fee, FX/payment fees, unit cost and budget alerts.
@@ -37,7 +37,7 @@ Default France preset: 20% VAT. For non-EU distance sales up to €150 where tax
 - Marketplaces do not offer one free universal live-price API for this use, and protected scraping is excluded. The app launches searches and compares offers you paste/import.
 - Taobao/1688/JD/Tmall mainland/Weidian/Pinduoduo/Xianyu are China-domestic first: lower listed prices can disappear after agent fee, domestic shipping, QC, international freight, FX spread and taxes. Tmall Global mainly serves imports into China; it is not a magic overseas checkout.
 - Superbuy/Sugargoo are agents, not stores. A “0% service fee” claim never includes the whole freight, packing, insurance, FX and tax stack.
-- Wish is included only as a low-trust comparison. Gearbest and Pandabuy are excluded because old TikTok recommendations point to closed services; lookalike “back online” sites are treated as high risk.
+- Wish is included only as a low-trust comparison. Gearbest, Pandabuy, Rakuten France/PriceMinister and Wiggle/Chain Reaction are excluded because old recommendations point to closed services; lookalike “back online” sites are treated as high risk. Allegro, Shopee/Tokopedia and some B2B directories are discovery/benchmark routes unless a seller/agent proves France delivery at checkout.
 - A low price never proves authenticity or safety. Avoid counterfeit/replica goods and verify chargers, batteries, toys, cosmetics and children’s products carefully.
 - FX refresh uses the free no-key Frankfurter reference-rate API; your card/marketplace rate may differ.
 
