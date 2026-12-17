@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Price Hunter Global",
+  "version": "0.2.0",
+  "description": "Right-click a product name and hunt it cheaper across Google and marketplaces worldwide. No Google password.",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_popup": "popup.html", "default_title": "Price Hunter Global"}
+}

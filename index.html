@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price Hunter Global — find the cheapest landed price</title>
+<meta name="description" content="Free local-first product search launcher and landed-cost comparator for Google, Chinese marketplaces and stores worldwide.">
+<meta name="theme-color" content="#07111f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <nav><strong>🌍 Price Hunter Global</strong><span>Free · local-first · no account · no auto-buying</span></nav>
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Type a product. Hunt every country. Compare the real total.</p>
+      <h1>Find it cheaper — after shipping, VAT and fees.</h1>
+      <p>Launch optimized searches on Google, AliExpress, Temu, DHgate, Banggood, Geekbuying, Taobao, 1688, Amazon, eBay and more. Paste the offers you find; the comparator ranks the true landed cost and flags risky listings.</p>
+      <div class="badges"><span>✓ Google + Lens</span><span>✓ China-direct + domestic</span><span>✓ EU tax estimate</span><span>✓ Trust score</span></div>
+    </div>
+    <div class="hero-card" aria-label="Example landed cost">
+      <small>Example</small><strong>€24.99 ad price</strong><span>↓ image search + exact variant</span><strong>€11.40 landed</strong><span>shipping + VAT + fees included</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="panel google-wizard" id="google-connect">
+  <div class="wizard-head">
+    <div>
+      <p class="eyebrow">Google setup · beginner mode</p>
+      <h2>Connect Google in 1 click — no password</h2>
+      <p>This does <strong>not</strong> connect your Google account and never asks for a password or OAuth. It connects Price Hunter to Google Search, Google Shopping and Google Lens with safe links, a bookmarklet, a Chrome keyword and an optional extension.</p>
+    </div>
+    <div class="setup-status" aria-live="polite">
+      <strong id="setup-status-title">Not set up yet</strong>
+      <span id="setup-status-text">Local setup status only — stored in this browser.</span>
+      <div class="progress" aria-hidden="true"><span id="setup-progress-bar"></span></div>
+      <small id="setup-progress-text">0/6 ready</small>
+      <button id="reset-google-setup" type="button">Reset status</button>
+    </div>
+  </div>
+
+  <label class="app-url-label">Your Price Hunter address
+    <span class="inline-control"><input id="app-url" inputmode="url" autocomplete="url" placeholder="https://your-name.github.io/price-hunter-global/"><button id="copy-app-url" type="button">Copy</button></span>
+  </label>
+  <p id="app-url-note" class="note"></p>
+
+  <div class="wizard-grid">
+    <article class="wizard-card">
+      <span class="step-badge">1</span><h3>Test Google</h3>
+      <p>Uses the product typed below. Google opens in a new tab; come back here to compare.</p>
+      <div class="actions">
+        <a class="button primary" id="test-google-shopping" href="https://www.google.fr/search?tbm=shop" target="_blank" rel="noopener">Google Shopping</a>
+        <a class="button" id="test-google-web" href="https://www.google.fr/search" target="_blank" rel="noopener">Google Web</a>
+        <a class="button" id="test-google-lens" href="https://lens.google.com/" target="_blank" rel="noopener">Google Lens</a>
+      </div>
+      <small data-setup-check="googleTested">○ Not tested</small>
+    </article>
+
+    <article class="wizard-card">
+      <span class="step-badge">2</span><h3>Drag the magic button</h3>
+      <p>Show the bookmarks bar (<kbd>Ctrl/⌘ + Shift + B</kbd>), then drag this button into it. On a product page, select its name and click the bookmark.</p>
+      <div class="actions"><span id="bookmarklet-slot"></span><button id="copy-bookmarklet" type="button">Copy bookmarklet</button></div>
+      <small data-setup-check="bookmarklet">○ Not added</small>
+    </article>
+
+    <article class="wizard-card">
+      <span class="step-badge">3</span><h3>Type <code>cheap</code> in Chrome</h3>
+      <ol class="mini-steps">
+        <li>Chrome → Settings → Search engine → Manage search engines and site search.</li>
+        <li>Add: name <code>Price Hunter</code>, shortcut <code>cheap</code>.</li>
+        <li>Paste the address below as the URL, then Save.</li>
+        <li>Test in the address bar: <code>cheap neck fan</code>.</li>
+      </ol>
+      <span class="inline-control"><input id="keyword-template" readonly><button id="copy-keyword" type="button">Copy</button></span>
+      <small data-setup-check="keyword">○ Not copied</small>
+    </article>
+
+    <article class="wizard-card">
+      <span class="step-badge">4</span><h3>Optional Chrome / Edge extension</h3>
+      <ol class="mini-steps">
+        <li>Download this repo ZIP from GitHub and unzip it.</li>
+        <li>Open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).</li>
+        <li>Turn on <strong>Developer mode</strong> → <strong>Load unpacked</strong> → choose the <code>extension</code> folder.</li>
+        <li>Click the extension, paste/copy the app address above, then <strong>Save &amp; test</strong>.</li>
+        <li>Select product text anywhere → right-click → <strong>Hunt cheaper</strong>.</li>
+      </ol>
+      <div class="actions"><button id="copy-app-url-2" type="button">Copy app address</button><button id="test-extension" type="button">I installed it — test</button></div>
+      <small data-setup-check="extension">○ Not tested</small>
+    </article>
+
+    <article class="wizard-card">
+      <span class="step-badge">5</span><h3>Install Price Hunter</h3>
+      <p>Install it like an app and share product text to it from other apps when your device supports Web Share Target.</p>
+      <div class="actions"><button class="primary" id="install-pwa" type="button">Install app</button></div>
+      <p class="note" id="pwa-help">Chrome/Edge: use the install icon in the address bar if the button is unavailable. iPhone Safari: Share → Add to Home Screen.</p>
+      <small data-setup-check="pwa">○ Not installed</small>
+    </article>
+
+    <article class="wizard-card">
+      <span class="step-badge">6</span><h3>Paste a product or shared text</h3>
+      <p>Paste a product title, a Google result, a TikTok caption or a product link. We extract the likely product name locally.</p>
+      <textarea id="shared-text" rows="4" placeholder="Example: Portable neck fan USB rechargeable https://…"></textarea>
+      <div class="actions"><button class="primary" id="import-shared" type="button">Import &amp; hunt</button></div>
+      <small data-setup-check="importTested">○ Not tested</small>
+    </article>
+  </div>
+
+  <details class="troubleshooting">
+    <summary>It does not work — quick fixes</summary>
+    <ul>
+      <li><strong>Bookmarklet does nothing:</strong> use the deployed HTTPS/GitHub Pages address, not a local file. Some sites block bookmarklets; select/copy the title and paste it in step 6.</li>
+      <li><strong><code>cheap</code> searches Google instead:</strong> the shortcut must be exactly <code>cheap</code> and the URL must end with <code>?source=keyword&amp;q=%s</code>. Type <code>cheap</code>, press Space or Tab, then the product.</li>
+      <li><strong>Extension opens the wrong address:</strong> open its popup, replace the address with the one at the top of this panel, then Save &amp; test.</li>
+      <li><strong>Install button unavailable:</strong> open the HTTPS deployed app in Chrome/Edge, or use Safari Share → Add to Home Screen on iPhone.</li>
+      <li><strong>Google asks you to sign in:</strong> signing in is optional for search. Price Hunter never needs your Google password.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="panel" id="search-panel">
+  <h2>1 · Hunt the product</h2>
+  <form id="search-form" class="grid form-grid">
+    <label>Product name<input id="product" required placeholder="e.g. portable neck fan USB rechargeable"></label>
+    <label>Brand / manufacturer<input id="brand" placeholder="optional"></label>
+    <label>Model / SKU<input id="sku" placeholder="optional but powerful"></label>
+    <label>Destination<select id="destination"></select></label>
+    <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CNY</option><option>PLN</option><option>CAD</option><option>AUD</option><option>JPY</option><option>CHF</option></select></label>
+    <label>Category<select id="category"><option value="all">All</option><option value="tech">Tech</option><option value="fashion">Fashion</option><option value="home">Home</option><option value="beauty">Beauty</option><option value="toys">Toys / kids</option><option value="tools">Tools / electrical</option><option value="wholesale">Wholesale</option></select></label>
+    <label>Quantity<input id="qty" type="number" min="1" value="1"></label>
+    <label>Budget (landed)<input id="budget" type="number" min="0" step="0.01" placeholder="optional"></label>
+    <button class="primary" type="submit">Generate searches</button>
+  </form>
+  <div id="variants" class="chips" aria-live="polite"></div>
+  <div class="actions"><button id="open-top" type="button">Open top 6 searches</button><button id="copy-queries" type="button">Copy all queries</button><a class="button" href="https://lens.google.com/" target="_blank" rel="noopener">Open Google Lens</a></div>
+  <p class="note">Tip: screenshot a TikTok/Instagram product, crop it tightly, search it in Google Lens, then paste the exact model here. Opening many tabs may be blocked by your browser — open them one by one if needed.</p>
+  <div id="store-links" class="cards"></div>
+</section>
+
+<section class="panel">
+  <h2>2 · Compare offers by landed cost</h2>
+  <p>Add offers you found. Nothing is scraped and nothing is bought automatically. Your offers stay in this browser.</p>
+  <form id="offer-form" class="grid form-grid">
+    <label>Offer title<input id="o-title" required placeholder="Exact variant title"></label>
+    <label>Store<input id="o-store" required placeholder="AliExpress / Amazon FR / Temu…"></label>
+    <label>URL<input id="o-url" type="url" placeholder="https://…"></label>
+    <label>Ships from<select id="o-origin"><option value="CN">China</option><option value="EU">European Union</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="OTHER">Other</option></select></label>
+    <label>Currency<select id="o-currency"><option>EUR</option><option>USD</option><option>CNY</option><option>GBP</option><option>PLN</option><option>CAD</option><option>AUD</option><option>JPY</option><option>CHF</option><option>KRW</option><option>INR</option><option>TRY</option><option>HKD</option></select></label>
+    <label>Price each<input id="o-price" type="number" min="0" step="0.01" required></label>
+    <label>Shipping total<input id="o-shipping" type="number" min="0" step="0.01" value="0"></label>
+    <label>Coupon discount<input id="o-discount" type="number" min="0" step="0.01" value="0"></label>
+    <label>Cashback<input id="o-cashback" type="number" min="0" step="0.01" value="0"></label>
+    <label>Seller rating /5<input id="o-rating" type="number" min="0" max="5" step="0.1" placeholder="4.8"></label>
+    <label>Reviews / orders<input id="o-reviews" type="number" min="0" placeholder="1200"></label>
+    <label>Return days<input id="o-returns" type="number" min="0" placeholder="15"></label>
+    <label>Delivery days<input id="o-delivery" type="number" min="0" placeholder="10"></label>
+    <label>Item types in parcel<input id="o-types" type="number" min="1" value="1"></label>
+    <label>FX fee %<input id="o-fx" type="number" min="0" step="0.1" value="0"></label>
+    <label class="check"><input id="o-tax" type="checkbox"> VAT/taxes included at checkout</label>
+    <label class="check"><input id="o-exact" type="checkbox"> Exact variant confirmed</label>
+    <button class="primary" type="submit">Add offer</button>
+  </form>
+  <div class="actions">
+    <button id="sample" type="button">Load sample offers</button>
+    <button id="export-json" type="button">Export JSON</button>
+    <button id="export-csv" type="button">Export CSV</button>
+    <label class="button">Import JSON/CSV<input id="import-file" type="file" accept=".json,.csv" hidden></label>
+    <button id="clear" type="button">Clear offers</button>
+    <label>Sort<select id="sort"><option value="total">Cheapest landed</option><option value="unit">Cheapest unit</option><option value="trust">Highest trust</option><option value="delivery">Fastest</option><option value="value">Best value score</option></select></label>
+  </div>
+  <div id="results" class="results" aria-live="polite"></div>
+</section>
+
+<section class="panel">
+  <h2>3 · Tax & currency settings</h2>
+  <p>Presets are estimates, not tax advice. France/EU default includes the temporary €3 duty + €2 handling per item type for non-EU distance sales up to €150 when taxes are not already included. Always verify checkout wording and current official rules.</p>
+  <form id="tax-form" class="grid form-grid">
+    <label>VAT / sales tax %<input id="t-vat" type="number" step="0.1"></label>
+    <label>Low-value threshold<input id="t-threshold" type="number" step="0.01"></label>
+    <label>Flat duty / item type<input id="t-flat" type="number" step="0.01"></label>
+    <label>Handling / item type<input id="t-handling" type="number" step="0.01"></label>
+    <label>Duty % above threshold<input id="t-duty" type="number" step="0.1"></label>
+    <label>Carrier clearance fee<input id="t-carrier" type="number" step="0.01"></label>
+    <button type="submit">Apply tax settings</button>
+    <button id="refresh-rates" type="button">Refresh free FX rates</button>
+  </form>
+  <p id="fx-status" class="note">FX uses editable reference rates by default. Optional refresh uses the free no-key Frankfurter API; reference rates are not live card rates.</p>
+  <details><summary>Edit FX rates (value of 1 unit in EUR)</summary><div id="rates" class="grid form-grid"></div></details>
+</section>
+
+<section class="panel">
+  <h2>4 · Store directory</h2>
+  <div class="actions"><input id="store-filter" placeholder="Filter: tech, wholesale, fashion, EU warehouse…"><select id="store-type"><option value="">All types</option><option value="comparison">Comparison</option><option value="marketplace">Marketplace</option><option value="china-direct">China direct</option><option value="china-wholesale">China wholesale</option><option value="china-domestic">China domestic / agent</option><option value="china-agent">China shopping agents</option><option value="b2b">B2B</option></select></div>
+  <div id="directory" class="cards"></div>
+</section>
+
+<section class="panel">
+  <h2>5 · Legal money-saving playbook</h2>
+  <input id="tip-filter" placeholder="Filter tips: coupon, image, agent, safety…">
+  <div id="tips" class="cards"></div>
+</section>
+
+<section class="panel">
+  <h2>6 · Google connection help</h2>
+  <p>The full beginner wizard is at the top of this page: <a href="#google-connect">Connect Google in 1 click</a>. Detailed illustrated steps are in <code>docs/GOOGLE_CONNECT.md</code>. It is a search/extension connection, not access to your Google account.</p>
+</section>
+</main>
+<footer>MIT · Estimates only · Verify seller, variant, safety, taxes and returns before paying · No counterfeit, stolen coupons, tax evasion or protected scraping.</footer>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><style>
+body{font-family:system-ui;width:340px;padding:16px;color:#10233f}h3{margin:.1em 0}p,li{color:#52657d;line-height:1.45}input,button{width:100%;padding:11px;margin:6px 0;box-sizing:border-box;border-radius:10px;border:1px solid #b9c9df;font:inherit}button{cursor:pointer;background:#eef6ff;font-weight:700}button.primary{background:#35e0a1;border-color:#35e0a1;color:#042117}#status{min-height:22px;font-weight:700}
+</style></head><body>
+<h3>🌍 Price Hunter Global</h3>
+<p><strong>No Google password.</strong> This extension only opens your Price Hunter app with the selected product name.</p>
+<ol>
+<li>Open your deployed Price Hunter app.</li>
+<li>Click <strong>Use current tab</strong>, or paste its HTTPS address.</li>
+<li>Click <strong>Save &amp; test</strong>.</li>
+<li>Select product text anywhere → right-click → <strong>Hunt cheaper</strong>.</li>
+</ol>
+<input id="url" inputmode="url" placeholder="https://your-name.github.io/price-hunter-global/">
+<button id="current" type="button">Use current tab as app</button>
+<button id="save" class="primary" type="button">Save &amp; test</button>
+<button id="google" type="button">Test Google Shopping</button>
+<p id="status" aria-live="polite"></p>
+<script src="popup.js"></script></body></html>
