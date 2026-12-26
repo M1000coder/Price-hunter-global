@@ -1,4 +1,6 @@
 const assert=require('assert');
+const fs=require('fs');
+const path=require('path');
 const PH=require('../core.js');
 let n=0; const ok=(name,fn)=>{fn();n++;console.log('ok',name);};
 ok('query variants include SKU and Chinese terms',()=>{const v=PH.queryVariants({product:'neck fan',brand:'Example',sku:'NF-2',category:'tech'});assert(v.some(x=>x.query.includes('NF-2')));assert(v.some(x=>/厂家|官方/.test(x.query)));});
@@ -21,4 +23,18 @@ ok('closed or replica-oriented TikTok routes stay excluded',()=>{const ids=PH.ST
 ok('obscure worldwide update reaches 154 unique sources',()=>{assert.strictEqual(PH.STORES.length,154);assert.strictEqual(new Set(PH.STORES.map(x=>x.id)).size,154);['joybuy','lcsc','buyee','surugaya','indiamart','galaxus','leboncoin','backmarket','veepee','pollin','catawiki','geizhals','dealabs','keepa','colisexpat','upway','autodoc','recyclivre','isthereanydeal'].forEach(id=>assert(PH.STORES.some(x=>x.id===id),id));});
 ok('obscure types and risky routes are labelled',()=>{const types=new Set(PH.STORES.map(x=>x.type));['local-marketplace','used','refurbished','outlet','auction','specialist','agent','deals'].forEach(t=>assert(types.has(t),t));assert.strictEqual(PH.STORES.find(x=>x.id==='allegro').direct,false);assert.strictEqual(PH.STORES.find(x=>x.id==='instantgaming').trust,2);assert(PH.searchLinks({product:'x',destination:'FR'}).every(x=>x.risk));});
 ok('new closed and grey routes stay excluded',()=>{const ids=PH.STORES.map(x=>x.id);['rakuten','priceminister','wallapop','musinsa','stylevana','tradeindia','kakobuy','cnfans','cssbuy','g2a','kinguin','eneba','wiggle'].forEach(id=>assert(!ids.includes(id),id));});
+ok('PWA icons exist and are advertised',()=>{
+ const root=path.join(__dirname,'..');
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+ assert(manifest.icons.some(icon=>icon.src==='assets/icon.svg'&&icon.sizes==='any'&&icon.type==='image/svg+xml'));
+ for(const icon of manifest.icons)assert(fs.existsSync(path.join(root,icon.src)),icon.src);
+ for(const size of [192,512]){
+  const png=fs.readFileSync(path.join(root,`assets/icon-${size}.png`));
+  assert.strictEqual(png.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.strictEqual(png.readUInt32BE(16),size);
+  assert.strictEqual(png.readUInt32BE(20),size);
+ }
+ assert(/rel="icon" href="assets\/icon\.svg"/.test(fs.readFileSync(path.join(root,'index.html'),'utf8')));
+ assert(fs.readFileSync(path.join(root,'service-worker.js'),'utf8').includes('./assets/icon.svg'));
+});
 console.log(`${n}/${n} tests passed`);
