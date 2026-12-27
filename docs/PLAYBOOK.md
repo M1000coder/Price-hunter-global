@@ -30,3 +30,17 @@ HX6064/10 (4 heads),Example B,EU,EUR,32.99,1,5.00,true
 - **Cheapest landed** puts B first. Two boxes of A cost 2 × €19.50 + €3 = €42. One box of B costs €32.99 + €5 = €37.99. Both orders contain four heads, so B saves €4.01.
 
 Try changing B's shipping to €9.01 in the CSV and importing it again. The totals tie at €42. Use the shipping charge for the whole order once, and check the pack size and current checkout price before buying.
+
+## Budgeting for replacement toner in France
+
+When comparing different cartridge yields, estimate how many whole cartridges each option requires. At 200 pages per month, the Brother HL-L2400DWE example starts with 2,400 pages per year. [Brother's spec sheet](https://www.brother.eu/-/media/pdf/bbe/products/datasheets/hardware/hl-l2400dwe-datasheet-fr.pdf#page=8) lists about 700 pages for the included toner, leaving 1,700 pages to cover. That requires two TN2510 cartridges (1,200 pages each) or one TN2510XL (3,000 pages). Actual yield varies. Check the full reference on the French product pages for [TN2510 (GTIN 4977766830270)](https://priceinfo.fr/product/brother-tn-2510-toner-cartridge-1-pc-s-original-black-114528977) and [TN2510XL (GTIN 4977766830294)](https://priceinfo.fr/product/brother-tn-2510xl-toner-cartridge-1-pc-s-original-black-114530052).
+
+Select France and EUR, then import these sample offers. Prices and shipping are illustrative and VAT is included. The importer replaces saved offers, so export a backup first if you need them.
+
+```csv
+title,store,origin,currency,price,qty,shipping,taxIncluded
+TN2510,Example A,EU,EUR,46,2,4,true
+TN2510XL,Example B,EU,EUR,91,1,6,true
+```
+
+Compare **Cheapest landed** for the cash needed to cover the estimated year's printing. Two standard cartridges cost €96 delivered, while one XL costs €97. If the XL order's shipping falls from €6 to €5, they tie. This compares toner purchases only and does not assign a value to unused capacity at year end.
